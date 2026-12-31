@@ -1890,7 +1890,9 @@ handle_ConfigureNotify(Display *dpy, XConfigureEvent *ce) {
   // invalidates the pixmap, so remember any resize event.
   g_configure_needed = True;
   w->need_configure = True;
-  if (w->a.width != ce->width || w->a.height != ce->height) {
+  // The border is part of the pixmap: a window that goes full screen may only lose its border.
+  if (w->a.width != ce->width || w->a.height != ce->height ||
+      w->a.border_width != ce->border_width) {
     w->configure_size_changed = true;
   }
 
